@@ -60,7 +60,7 @@ RSpec.describe GitHubIngestionService, type: :service do
   before do
     # Clear any existing ETags
     service.instance_variable_set(:@etags, {})
-    
+
     # Stub all HTTP calls to prevent real API calls
     stub_request(:get, "https://api.github.com/events")
       .with(
@@ -72,7 +72,7 @@ RSpec.describe GitHubIngestionService, type: :service do
       )
       .to_return(
         status: 200,
-        body: [sample_push_event, sample_non_push_event].to_json,
+        body: [ sample_push_event, sample_non_push_event ].to_json,
         headers: {
           'ETag' => '"test-etag-123"',
           'X-Poll-Interval' => '60',
@@ -151,13 +151,13 @@ RSpec.describe GitHubIngestionService, type: :service do
   describe '#fetch_events_page' do
     it 'stores ETag from response' do
       service.send(:fetch_events_page, 1)
-      
+
       expect(service.instance_variable_get(:@etags)['events']).to eq('"test-etag-123"')
     end
 
     it 'uses ETag in subsequent requests' do
       service.instance_variable_set(:@etags, { 'events' => '"stored-etag-456"' })
-      
+
       # Stub the request with ETag
       stub_request(:get, "https://api.github.com/events")
         .with(
@@ -170,7 +170,7 @@ RSpec.describe GitHubIngestionService, type: :service do
         )
         .to_return(
           status: 200,
-          body: [sample_push_event].to_json,
+          body: [ sample_push_event ].to_json,
           headers: {
             'ETag' => '"test-etag-456"',
             'X-Poll-Interval' => '60',
@@ -196,7 +196,7 @@ RSpec.describe GitHubIngestionService, type: :service do
         )
         .to_return(
           status: 200,
-          body: [sample_push_event].to_json,
+          body: [ sample_push_event ].to_json,
           headers: {
             'ETag' => '"test-etag-123"',
             'X-Poll-Interval' => '60',
